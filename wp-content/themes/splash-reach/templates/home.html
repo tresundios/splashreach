@@ -1,0 +1,32 @@
+<!-- wp:template-part {"slug":"header","tagName":"div","area":"header"} /-->
+<!-- wp:group {"tagName":"main","anchor":"main","className":"sr-canvas","layout":{"type":"default"}} -->
+<main id="main" class="wp-block-group sr-canvas">
+<!-- wp:pattern {"slug":"splash-reach/blog-hero"} /-->
+<!-- wp:group {"className":"section-sm pt-0","layout":{"type":"default"}} -->
+<div class="wp-block-group section-sm pt-0"><!-- wp:group {"className":"container","layout":{"type":"default"}} -->
+<div class="wp-block-group container"><!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"sr-query"} -->
+<div class="wp-block-query sr-query"><!-- wp:post-template {"className":"sr-post-grid","layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"work-card sr-post-card","layout":{"type":"default"}} -->
+<div class="wp-block-group work-card sr-post-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10","className":"work-art"} /-->
+<!-- wp:group {"className":"work-body","layout":{"type":"default"}} -->
+<div class="wp-block-group work-body"><!-- wp:post-terms {"term":"category","className":"tags"} /-->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- wp:post-excerpt {"excerptLength":22} /-->
+<!-- wp:post-date {"className":"t-slate small"} /-->
+</div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"className":"sr-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:pattern {"slug":"splash-reach/blog-placeholder"} /-->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- wp:pattern {"slug":"splash-reach/blog-subscribe"} /-->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"div","area":"footer"} /-->

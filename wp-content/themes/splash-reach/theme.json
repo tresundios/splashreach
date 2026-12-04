@@ -1,0 +1,295 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{
+					"name": "Navy",
+					"slug": "navy",
+					"color": "#101827"
+				},
+				{
+					"name": "Slate",
+					"slug": "slate",
+					"color": "#5B6475"
+				},
+				{
+					"name": "Digital Cyan",
+					"slug": "cyan",
+					"color": "#08BBD5"
+				},
+				{
+					"name": "Impact Orange",
+					"slug": "orange",
+					"color": "#FF5638"
+				},
+				{
+					"name": "Energy Pink",
+					"slug": "pink",
+					"color": "#F52F67"
+				},
+				{
+					"name": "Creative Purple",
+					"slug": "purple",
+					"color": "#753DE6"
+				},
+				{
+					"name": "Vibrant Yellow",
+					"slug": "yellow",
+					"color": "#FFB52E"
+				},
+				{
+					"name": "Paper",
+					"slug": "paper",
+					"color": "#FAF8F5"
+				},
+				{
+					"name": "Paper 2",
+					"slug": "paper-2",
+					"color": "#F2EEE8"
+				},
+				{
+					"name": "White",
+					"slug": "white",
+					"color": "#FFFFFF"
+				}
+			],
+			"gradients": [
+				{
+					"name": "Splash",
+					"slug": "splash",
+					"gradient": "linear-gradient(90deg,#08BBD5,#753DE6,#F52F67,#FF5638,#FFB52E)"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1320px"
+		},
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"em",
+				"%",
+				"vw",
+				"vh"
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"name": "Poppins",
+					"slug": "poppins",
+					"fontFamily": "Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/vendor/fonts/poppins-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/vendor/fonts/poppins-latin-500-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/vendor/fonts/poppins-latin-600-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/vendor/fonts/poppins-latin-700-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/vendor/fonts/poppins-latin-800-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Instrument Serif",
+					"slug": "instrument-serif",
+					"fontFamily": "'Instrument Serif', Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Instrument Serif",
+							"fontWeight": "400",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/vendor/fonts/instrument-serif-latin-400-italic.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"name": "Small",
+					"slug": "small",
+					"size": "0.9rem"
+				},
+				{
+					"name": "Medium",
+					"slug": "medium",
+					"size": "1.0625rem"
+				},
+				{
+					"name": "Large",
+					"slug": "large",
+					"size": "1.35rem",
+					"fluid": {
+						"min": "1.2rem",
+						"max": "1.35rem"
+					}
+				},
+				{
+					"name": "X-Large",
+					"slug": "x-large",
+					"size": "2.4rem",
+					"fluid": {
+						"min": "1.8rem",
+						"max": "2.4rem"
+					}
+				},
+				{
+					"name": "Huge",
+					"slug": "huge",
+					"size": "4.2rem",
+					"fluid": {
+						"min": "2.4rem",
+						"max": "4.2rem"
+					}
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--paper)",
+			"text": "var(--wp--preset--color--navy)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--poppins)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"lineHeight": "1.65"
+		},
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": {
+				"top": "0",
+				"bottom": "0",
+				"left": "0",
+				"right": "0"
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "800",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.025em"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--navy)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--pink)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--pink)",
+					"text": "#fff"
+				},
+				"border": {
+					"radius": "999px"
+				},
+				"typography": {
+					"fontWeight": "600"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.9rem",
+						"bottom": "0.9rem",
+						"left": "1.5rem",
+						"right": "1.5rem"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--navy)",
+						"text": "#fff"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"border": {
+					"left": {
+						"color": "var(--wp--preset--color--pink)",
+						"width": "4px"
+					}
+				}
+			}
+		}
+	},
+	"customTemplates": [
+		{
+			"name": "page-canvas",
+			"title": "Splash full width (no title)",
+			"postTypes": [
+				"page"
+			]
+		}
+	],
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
+	]
+}

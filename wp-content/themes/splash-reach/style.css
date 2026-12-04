@@ -1,0 +1,17 @@
+/*
+Theme Name: Splash Reach
+Theme URI: https://splashreach.com
+Author: Tresundios Software Products and Services Pvt. Ltd.
+Author URI: https://tresundios.in
+Description: Block theme for Splash Reach, the digital marketing vertical of Tresundios. Make a Splash. Reach Beyond. Includes full-page patterns (home, services, pricing with bundle builder, who we help, about, case studies, resources, contact), a blog with real post loops, and GSAP-powered motion that respects reduced-motion settings.
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: splash-reach
+Tags: block-patterns, full-site-editing, custom-colors, editor-style, one-column, wide-blocks
+*/
+
+/* Visual styles live in assets/css/splash.css (shared with the static site) and wp.css (WordPress-only tweaks). */
