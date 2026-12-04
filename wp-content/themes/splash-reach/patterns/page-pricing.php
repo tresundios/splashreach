@@ -46,16 +46,7 @@
     <div class="row g-4 align-items-end mb-4"><div class="col-lg-8"><span class="eyebrow" data-reveal>Website packages</span>
       <h2 class="h-section mt-3 mb-0" data-split>Need a <span class="serif">bigger</span> website?</h2></div>
       <div class="col-lg-4"><p class="t-slate mb-0" data-reveal>One-time · excl. GST. Add 5 business email IDs to any package for ₹2,999/yr.</p></div></div>
-    <div class="row g-4" data-reveal="stagger"><div class="col-md-6 col-lg-4"><div class="price-card" data-tilt>
-      <h3>Starter</h3><div class="price">₹14,999<small> one-time</small></div>
-      <ul><li><i class="bi bi-check2-circle"></i><span>Up to 5 pages</span></li><li><i class="bi bi-check2-circle"></i><span>WhatsApp button and form</span></li><li><i class="bi bi-check2-circle"></i><span>Live in 10 days</span></li></ul>
-      <a class="btn-ghost" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>">Get started <i class="bi bi-arrow-right"></i></a></div></div><div class="col-md-6 col-lg-4"><div class="price-card feature" data-tilt><span class="tag">Most chosen</span>
-      <h3>Growth</h3><div class="price">₹29,999<small> one-time</small></div>
-      <ul><li><i class="bi bi-check2-circle"></i><span>Up to 10 pages</span></li><li><i class="bi bi-check2-circle"></i><span>SEO for 10 keywords</span></li><li><i class="bi bi-check2-circle"></i><span>Live in 15 days</span></li></ul>
-      <a class="btn-splash pink" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>">Get started <i class="bi bi-arrow-right"></i></a></div></div><div class="col-md-6 col-lg-4"><div class="price-card" data-tilt>
-      <h3>Premium</h3><div class="price">₹59,999<small> one-time</small></div>
-      <ul><li><i class="bi bi-check2-circle"></i><span>15 pages, content written</span></li><li><i class="bi bi-check2-circle"></i><span>3 months of SEO</span></li><li><i class="bi bi-check2-circle"></i><span>Live in 25 days</span></li></ul>
-      <a class="btn-ghost" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>">Get started <i class="bi bi-arrow-right"></i></a></div></div></div>
+    <?php echo splash_reach_render_price_row( 'website-packages' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
   </div>
 </section>
 <!-- /wp:html -->
@@ -65,16 +56,7 @@
     <div class="row g-4 align-items-end mb-4"><div class="col-lg-8"><span class="eyebrow" data-reveal>All-in-one growth plans</span>
       <h2 class="h-section mt-3 mb-0" data-split>One plan, <span class="serif">everything</span> handled.</h2></div>
       <div class="col-lg-4"><p class="t-slate mb-0" data-reveal>Per month · minimum 3 months. Starter website ₹7,999 with any plan.</p></div></div>
-    <div class="row g-4" data-reveal="stagger"><div class="col-md-6 col-lg-4"><div class="price-card" data-tilt>
-      <h3>Local Visibility</h3><div class="price">₹9,999<small> /month</small></div>
-      <ul><li><i class="bi bi-check2-circle"></i><span>Google Business Profile</span></li><li><i class="bi bi-check2-circle"></i><span>Directory listings</span></li><li><i class="bi bi-check2-circle"></i><span>More Google reviews</span></li></ul>
-      <a class="btn-ghost" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>">Get started <i class="bi bi-arrow-right"></i></a></div></div><div class="col-md-6 col-lg-4"><div class="price-card feature" data-tilt><span class="tag">Popular</span>
-      <h3>Growth</h3><div class="price">₹19,999<small> /month</small></div>
-      <ul><li><i class="bi bi-check2-circle"></i><span>All of Local Visibility</span></li><li><i class="bi bi-check2-circle"></i><span>Tamil + English posts</span></li><li><i class="bi bi-check2-circle"></i><span>Meta ads management</span></li></ul>
-      <a class="btn-splash pink" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>">Get started <i class="bi bi-arrow-right"></i></a></div></div><div class="col-md-6 col-lg-4"><div class="price-card" data-tilt>
-      <h3>Performance</h3><div class="price">₹39,999<small> /month</small></div>
-      <ul><li><i class="bi bi-check2-circle"></i><span>All of Growth</span></li><li><i class="bi bi-check2-circle"></i><span>Google Ads + SEO</span></li><li><i class="bi bi-check2-circle"></i><span>WhatsApp automation</span></li></ul>
-      <a class="btn-ghost" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>">Get started <i class="bi bi-arrow-right"></i></a></div></div></div>
+    <?php echo splash_reach_render_price_row( 'growth-plans' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
   </div>
 </section>
 <!-- /wp:html -->
@@ -87,19 +69,12 @@
     <div class="row g-4 align-items-end mb-4"><div class="col-lg-7"><span class="eyebrow" data-reveal>Pick a service</span>
       <h2 class="h-section mt-3 mb-0" data-split>Every service, <span class="serif">three</span> sizes.</h2></div>
       <div class="col-lg-5 text-lg-end" data-reveal><div class="seg" id="tier-seg"><button type="button" data-v="seo" class="on">SEO</button><button type="button" data-v="smm" class="">Social Media</button><button type="button" data-v="ppc" class="">PPC Ads</button><button type="button" data-v="content" class="">Content</button></div></div></div>
-    <div data-reveal><div class="row g-3 svc-tiers" data-svc-panel="seo"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-search" style="color:#08BBD5"></i>Spark</h4>
-            <div class="p">₹6,999<small> /month</small></div><ul><li>Local SEO for 1 location</li><li>10 target keywords</li><li>Google Business Profile posts weekly</li><li>Monthly ranking report</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-search" style="color:#08BBD5"></i>Wave <span class="guess" style="background:#101827;color:#fff">best value</span></h4>
-            <div class="p">₹12,999<small> /month</small></div><ul><li>Up to 25 keywords</li><li>On-page and technical SEO fixes</li><li>4 quality backlinks a month</li><li>Review-generation system</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-search" style="color:#08BBD5"></i>Surge</h4>
-            <div class="p">₹21,999<small> /month</small></div><ul><li>Up to 50 keywords, 3 locations</li><li>AI search (ChatGPT, Gemini) optimisation</li><li>Digital PR and 8 links a month</li><li>Fortnightly strategy call</li></ul></div></div></div><div class="row g-3 svc-tiers d-none" data-svc-panel="smm"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-chat-heart" style="color:#F52F67"></i>Spark</h4>
-            <div class="p">₹6,999<small> /month</small></div><ul><li>2 platforms (Instagram + Facebook)</li><li>12 designed posts a month</li><li>Tamil or English captions</li><li>Monthly insights report</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-chat-heart" style="color:#F52F67"></i>Wave <span class="guess" style="background:#101827;color:#fff">best value</span></h4>
-            <div class="p">₹11,999<small> /month</small></div><ul><li>3 platforms incl. LinkedIn or YouTube</li><li>16 posts + 4 reels a month</li><li>Tamil + English</li><li>Comment and DM replies</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-chat-heart" style="color:#F52F67"></i>Surge</h4>
-            <div class="p">₹18,999<small> /month</small></div><ul><li>4 platforms</li><li>24 posts + 8 reels + stories</li><li>Monthly shoot-day plan</li><li>Influencer outreach (5 a month)</li></ul></div></div></div><div class="row g-3 svc-tiers d-none" data-svc-panel="ppc"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-cursor" style="color:#FF5638"></i>Spark</h4>
-            <div class="p">₹6,999<small> /month</small></div><ul><li>Google or Meta (1 platform)</li><li>Ad spend up to ₹25,000/mo</li><li>Conversion and call tracking</li><li>Monthly report</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-cursor" style="color:#FF5638"></i>Wave <span class="guess" style="background:#101827;color:#fff">best value</span></h4>
-            <div class="p">₹11,999<small> /month</small></div><ul><li>Google + Meta</li><li>Ad spend up to ₹75,000/mo</li><li>2 new ad creatives a month</li><li>WhatsApp lead tracking</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-cursor" style="color:#FF5638"></i>Surge</h4>
-            <div class="p">₹18,999<small> /month</small></div><ul><li>Google + Meta + remarketing</li><li>Ad spend up to ₹2,00,000/mo</li><li>Landing page A/B tests</li><li>Weekly optimisation</li></ul></div></div></div><div class="row g-3 svc-tiers d-none" data-svc-panel="content"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-pen" style="color:#753DE6"></i>Spark</h4>
-            <div class="p">₹4,999<small> /month</small></div><ul><li>2 SEO blog articles a month</li><li>Topic and keyword plan</li><li>Basic images</li><li>Published on your site</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-pen" style="color:#753DE6"></i>Wave <span class="guess" style="background:#101827;color:#fff">best value</span></h4>
-            <div class="p">₹8,999<small> /month</small></div><ul><li>4 SEO articles a month</li><li>1 email newsletter</li><li>Article to social carousel repurposing</li><li>Tamil or English</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-pen" style="color:#753DE6"></i>Surge</h4>
-            <div class="p">₹14,999<small> /month</small></div><ul><li>8 articles (Tamil + English)</li><li>2 newsletters a month</li><li>1 lead magnet a quarter (guide or checklist)</li><li>Content calendar and analytics</li></ul></div></div></div></div>
+    <div data-reveal><?php
+	echo splash_reach_render_tier_row( 'seo-tiers', 'row g-3 svc-tiers', ' data-svc-panel="seo"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo splash_reach_render_tier_row( 'smm-tiers', 'row g-3 svc-tiers d-none', ' data-svc-panel="smm"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo splash_reach_render_tier_row( 'ppc-tiers', 'row g-3 svc-tiers d-none', ' data-svc-panel="ppc"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo splash_reach_render_tier_row( 'content-tiers', 'row g-3 svc-tiers d-none', ' data-svc-panel="content"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	?></div>
   </div>
 </section>
 <!-- /wp:html -->

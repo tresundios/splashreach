@@ -17,31 +17,19 @@
 </header>
 <!-- /wp:html -->
 <!-- wp:html -->
-<section class="section-sm"><div class="container"><div class="row g-4" data-reveal="stagger"><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( splash_reach_url( 'services' ) ); ?>#starter" style="--accent:#FFB52E">
-      <span class="num">01</span><span class="from">from ₹11,999</span>
-      <span class="ico"><i class="bi bi-window-stack"></i></span>
-      <h3>Website + Business Email</h3><p>Your starter pack: a fast, mobile-first website and professional email on your own domain, live in a week.</p><ul><li>5-page website</li><li>5 email IDs @yourbusiness</li><li>Domain, hosting, SSL</li></ul>
-      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( splash_reach_url( 'services' ) ); ?>#seo" style="--accent:#08BBD5">
-      <span class="num">02</span><span class="from">from ₹6,999/mo</span>
-      <span class="ico"><i class="bi bi-search"></i></span>
-      <h3>SEO & local search</h3><p>Be the first name customers see on Google, Maps and now AI search, for the words they actually type.</p><ul><li>Google Business Profile</li><li>Keyword and on-page SEO</li><li>AI search optimisation</li></ul>
-      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( splash_reach_url( 'services' ) ); ?>#smm" style="--accent:#F52F67">
-      <span class="num">03</span><span class="from">from ₹6,999/mo</span>
-      <span class="ico"><i class="bi bi-chat-heart"></i></span>
-      <h3>Social media marketing</h3><p>Consistent, local-first content in Tamil and English that builds trust before customers call.</p><ul><li>Content calendar</li><li>Reels and carousels</li><li>Community replies</li></ul>
-      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( splash_reach_url( 'services' ) ); ?>#ppc" style="--accent:#FF5638">
-      <span class="num">04</span><span class="from">from ₹6,999/mo</span>
-      <span class="ico"><i class="bi bi-cursor"></i></span>
-      <h3>PPC: Google & Meta ads</h3><p>Tracking-first campaigns that turn ad clicks into qualified enquiries, calls and WhatsApp chats.</p><ul><li>Google Search & Maps ads</li><li>Instagram & Facebook ads</li><li>Conversion tracking</li></ul>
-      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( splash_reach_url( 'services' ) ); ?>#content" style="--accent:#753DE6">
-      <span class="num">05</span><span class="from">from ₹4,999/mo</span>
-      <span class="ico"><i class="bi bi-pen"></i></span>
-      <h3>Content marketing</h3><p>Blogs, newsletters and guides that answer your customers' questions and rank for them.</p><ul><li>SEO articles</li><li>Email newsletters</li><li>Lead magnets</li></ul>
-      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( splash_reach_url( 'contact' ) ); ?>" style="--accent:#101827">
-      <span class="num">06</span><span class="from">from ₹9,999</span>
-      <span class="ico"><i class="bi bi-whatsapp"></i></span>
-      <h3>WhatsApp & automation</h3><p>Instant replies, reminders and follow-ups, so no enquiry goes cold while you're busy.</p><ul><li>WhatsApp Business setup</li><li>Auto-replies and broadcasts</li><li>CRM and lead tracking</li></ul>
-      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div></div></div></section>
+<section class="section-sm"><div class="container"><div class="row g-4" data-reveal="stagger">
+<?php
+$sr_services = get_posts( array( 'post_type' => 'sr_service', 'posts_per_page' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+foreach ( $sr_services as $sr_i => $sr_service ) :
+	$sr_anchor = splash_reach_meta( $sr_service->ID, 'anchor' );
+	$sr_href   = $sr_anchor ? splash_reach_url( 'services' ) . '#' . $sr_anchor : splash_reach_url( 'contact' );
+	?><div class="col-md-6 col-xl-4"><a class="svc-card" href="<?php echo esc_url( $sr_href ); ?>" style="--accent:<?php echo esc_attr( splash_reach_meta( $sr_service->ID, 'accent', '#08BBD5' ) ); ?>">
+      <span class="num"><?php echo esc_html( str_pad( (string) ( $sr_i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span><span class="from"><?php echo esc_html( splash_reach_meta( $sr_service->ID, 'price_label' ) ); ?></span>
+      <span class="ico"><i class="bi bi-<?php echo esc_attr( splash_reach_meta( $sr_service->ID, 'icon', 'check2-circle' ) ); ?>"></i></span>
+      <h3><?php echo esc_html( get_the_title( $sr_service ) ); ?></h3><p><?php echo esc_html( $sr_service->post_excerpt ); ?></p><ul><?php echo splash_reach_feature_list( splash_reach_meta( $sr_service->ID, 'features' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></ul>
+      <span class="go">Explore <i class="bi bi-arrow-right"></i></span></a></div>
+<?php endforeach; ?>
+</div></div></section>
 <!-- /wp:html -->
 <!-- wp:html -->
 <div class="marquee tilt" aria-hidden="true"><div class="marquee-track"><span class="marquee-item">Spark<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item"><span class="serif">Wave</span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item">Surge<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item"><span class="serif">Three tiers, every service</span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item">Spark<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item"><span class="serif">Wave</span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item">Surge<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee-item"><span class="serif">Three tiers, every service</span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span></div></div>
@@ -76,10 +64,7 @@
         <p class="t-slate" data-reveal>Local SEO, Google Business Profile, on-page and technical fixes, quality links and, for growing brands, optimisation for ChatGPT and Gemini answers. Built around the words your customers actually type, in Tamil and English.</p>
         <a class="link-arrow mt-2" href="<?php echo esc_url( splash_reach_url( 'pricing' ) ); ?>#builder" data-reveal>Add SEO to a bundle <i class="bi bi-arrow-up-right"></i></a>
       </div>
-      <div class="col-lg-8"><div class="row g-3 svc-tiers" data-reveal="stagger"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-search" style="color:#08BBD5"></i>Spark</h4>
-              <div class="p">₹6,999<small> /month</small></div><ul><li>Local SEO for 1 location</li><li>10 target keywords</li><li>Google Business Profile posts weekly</li><li>Monthly ranking report</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-search" style="color:#08BBD5"></i>Wave</h4>
-              <div class="p">₹12,999<small> /month</small></div><ul><li>Up to 25 keywords</li><li>On-page and technical SEO fixes</li><li>4 quality backlinks a month</li><li>Review-generation system</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-search" style="color:#08BBD5"></i>Surge</h4>
-              <div class="p">₹21,999<small> /month</small></div><ul><li>Up to 50 keywords, 3 locations</li><li>AI search (ChatGPT, Gemini) optimisation</li><li>Digital PR and 8 links a month</li><li>Fortnightly strategy call</li></ul></div></div></div></div>
+      <div class="col-lg-8"><?php echo splash_reach_render_tier_row( 'seo-tiers' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
     </div>
   </div>
 </section><hr class="container my-0 opacity-25">
@@ -94,10 +79,7 @@
         <p class="t-slate" data-reveal>Planned content across Instagram, Facebook, LinkedIn and YouTube, so local customers find and trust you before they call. Calendars and designs are approved by you before anything goes live.</p>
         <a class="link-arrow mt-2" href="<?php echo esc_url( splash_reach_url( 'pricing' ) ); ?>#builder" data-reveal>Add Social Media to a bundle <i class="bi bi-arrow-up-right"></i></a>
       </div>
-      <div class="col-lg-8"><div class="row g-3 svc-tiers" data-reveal="stagger"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-chat-heart" style="color:#F52F67"></i>Spark</h4>
-              <div class="p">₹6,999<small> /month</small></div><ul><li>2 platforms (Instagram + Facebook)</li><li>12 designed posts a month</li><li>Tamil or English captions</li><li>Monthly insights report</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-chat-heart" style="color:#F52F67"></i>Wave</h4>
-              <div class="p">₹11,999<small> /month</small></div><ul><li>3 platforms incl. LinkedIn or YouTube</li><li>16 posts + 4 reels a month</li><li>Tamil + English</li><li>Comment and DM replies</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-chat-heart" style="color:#F52F67"></i>Surge</h4>
-              <div class="p">₹18,999<small> /month</small></div><ul><li>4 platforms</li><li>24 posts + 8 reels + stories</li><li>Monthly shoot-day plan</li><li>Influencer outreach (5 a month)</li></ul></div></div></div></div>
+      <div class="col-lg-8"><?php echo splash_reach_render_tier_row( 'smm-tiers' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
     </div>
   </div>
 </section><hr class="container my-0 opacity-25">
@@ -112,10 +94,7 @@
         <p class="t-slate" data-reveal>Google and Meta campaigns that start with tracking, so you see which ads create enquiries, calls and WhatsApp chats, not just clicks. Your ad budget is paid directly to Google or Meta.</p>
         <a class="link-arrow mt-2" href="<?php echo esc_url( splash_reach_url( 'pricing' ) ); ?>#builder" data-reveal>Add PPC Ads to a bundle <i class="bi bi-arrow-up-right"></i></a>
       </div>
-      <div class="col-lg-8"><div class="row g-3 svc-tiers" data-reveal="stagger"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-cursor" style="color:#FF5638"></i>Spark</h4>
-              <div class="p">₹6,999<small> /month</small></div><ul><li>Google or Meta (1 platform)</li><li>Ad spend up to ₹25,000/mo</li><li>Conversion and call tracking</li><li>Monthly report</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-cursor" style="color:#FF5638"></i>Wave</h4>
-              <div class="p">₹11,999<small> /month</small></div><ul><li>Google + Meta</li><li>Ad spend up to ₹75,000/mo</li><li>2 new ad creatives a month</li><li>WhatsApp lead tracking</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-cursor" style="color:#FF5638"></i>Surge</h4>
-              <div class="p">₹18,999<small> /month</small></div><ul><li>Google + Meta + remarketing</li><li>Ad spend up to ₹2,00,000/mo</li><li>Landing page A/B tests</li><li>Weekly optimisation</li></ul></div></div></div></div>
+      <div class="col-lg-8"><?php echo splash_reach_render_tier_row( 'ppc-tiers' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
     </div>
   </div>
 </section><hr class="container my-0 opacity-25">
@@ -130,10 +109,7 @@
         <p class="t-slate" data-reveal>SEO blog articles, newsletters and downloadable guides that rank on Google, feed your social channels and give your sales conversations something to point to.</p>
         <a class="link-arrow mt-2" href="<?php echo esc_url( splash_reach_url( 'pricing' ) ); ?>#builder" data-reveal>Add Content to a bundle <i class="bi bi-arrow-up-right"></i></a>
       </div>
-      <div class="col-lg-8"><div class="row g-3 svc-tiers" data-reveal="stagger"><div class="col-md-4"><div class="tier"><h4><i class="bi bi-pen" style="color:#753DE6"></i>Spark</h4>
-              <div class="p">₹4,999<small> /month</small></div><ul><li>2 SEO blog articles a month</li><li>Topic and keyword plan</li><li>Basic images</li><li>Published on your site</li></ul></div></div><div class="col-md-4"><div class="tier pop"><h4><i class="bi bi-pen" style="color:#753DE6"></i>Wave</h4>
-              <div class="p">₹8,999<small> /month</small></div><ul><li>4 SEO articles a month</li><li>1 email newsletter</li><li>Article to social carousel repurposing</li><li>Tamil or English</li></ul></div></div><div class="col-md-4"><div class="tier"><h4><i class="bi bi-pen" style="color:#753DE6"></i>Surge</h4>
-              <div class="p">₹14,999<small> /month</small></div><ul><li>8 articles (Tamil + English)</li><li>2 newsletters a month</li><li>1 lead magnet a quarter (guide or checklist)</li><li>Content calendar and analytics</li></ul></div></div></div></div>
+      <div class="col-lg-8"><?php echo splash_reach_render_tier_row( 'content-tiers' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
     </div>
   </div>
 </section><hr class="container my-0 opacity-25">

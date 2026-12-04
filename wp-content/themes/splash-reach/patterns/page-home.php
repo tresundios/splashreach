@@ -160,7 +160,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
       <div><span class="eyebrow" data-reveal>Selected work</span><h2 class="h-section mt-3 mb-0" data-split>Work from <span class="serif">our studio.</span></h2>
         <p class="by-line mt-3 mb-0" data-reveal>Built by our parent company <a href="https://tresundios.in" target="_blank" rel="noopener"><img class="t-logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/tresundios-logo.png' ) ); ?>" alt="Tresundios" width="240" height="45"></a></p></div>
-      <a class="link-arrow" href="<?php echo esc_url( splash_reach_url( 'case-studies' ) ); ?>" data-reveal>All case studies <i class="bi bi-arrow-up-right"></i></a>
+      <a class="link-arrow" href="<?php echo esc_url( splash_reach_url( 'work' ) ); ?>" data-reveal>All work <i class="bi bi-arrow-up-right"></i></a>
     </div>
     <div class="row g-4"><div class="col-md-6 col-lg-4 filter-item" data-tags="web branding"><a class="work-card" href="https://tresundios.in/work/" target="_blank" rel="noopener" data-tilt>
       <div class="work-art" style="--c:#F52F67"><svg class="paint"  viewBox="-30 -30 260 260" aria-hidden="true" fill="#ffffff"><path d="M188.0,90.7 C186.7,103.4 151.3,128.4 137.5,141.9 C123.8,155.4 117.9,169.9 105.7,171.7 C93.6,173.6 75.7,160.3 64.7,153.1 C53.6,146.0 46.7,142.3 39.5,128.9 C32.3,115.4 16.5,86.3 21.7,72.5 C26.8,58.7 55.5,53.4 70.4,46.1 C85.4,38.8 98.9,25.3 111.4,28.6 C123.9,31.9 132.6,55.4 145.4,65.7 C158.1,76.1 189.3,78.1 188.0,90.7Z"/><circle cx="195.3" cy="66.3" r="4.0"/><circle cx="29.4" cy="164.7" r="8.0"/><circle cx="53.9" cy="13.6" r="8.7"/><circle cx="2.9" cy="126.5" r="8.3"/><circle cx="153.1" cy="183.3" r="5.5"/></svg><span class="mono">MB</span></div>

@@ -11,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'SPLASH_REACH_VERSION', wp_get_theme()->get( 'Version' ) );
 
+require get_theme_file_path( 'inc/post-types.php' );
+require get_theme_file_path( 'inc/seed-content.php' );
+
 /**
  * URL of a Splash Reach page by slug ('' = home). Works with any permalink setting.
  */
@@ -19,12 +22,21 @@ function splash_reach_url( $slug = '' ) {
 		return home_url( '/' );
 	}
 	if ( 'blog' === $slug ) {
+		$slug = 'insights';
+	}
+	if ( 'insights' === $slug ) {
 		$posts_page = (int) get_option( 'page_for_posts' );
 		if ( $posts_page ) {
 			return get_permalink( $posts_page );
 		}
 	}
 	$page = get_page_by_path( $slug );
+	if ( ! $page && 'work' === $slug ) {
+		$page = get_page_by_path( 'case-studies' );
+	}
+	if ( ! $page && 'insights' === $slug ) {
+		$page = get_page_by_path( 'blog' );
+	}
 	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
 }
 
@@ -98,8 +110,13 @@ sessionStorage.setItem('sr-seen','1');sessionStorage.removeItem('sr-trans');}cat
 );
 
 /**
- * On activation: create the Splash Reach pages (once), set the home and blog pages.
- * Each page holds a reference to its full-page pattern, so it renders from the theme until you edit it.
+ * On activation: create the Splash Reach pages (once), and set Home as front page.
+ *
+ * Services, Pricing, Who we help, Work and Resources each hold a reference to
+ * their full-page pattern, which in turn queries the matching custom post
+ * type (see inc/post-types.php) — so the page always reflects whatever is
+ * added/edited in wp-admin. Insights has no content of its own: it is set as
+ * the site's posts page, so it lists real WordPress posts.
  */
 function splash_reach_setup_pages() {
 	if ( get_option( 'splash_reach_pages_created' ) ) {
@@ -111,10 +128,10 @@ function splash_reach_setup_pages() {
 		'pricing'      => array( 'Pricing', 'page-pricing' ),
 		'who-we-help'  => array( 'Who we help', 'page-who-we-help' ),
 		'about'        => array( 'About', 'page-about' ),
-		'case-studies' => array( 'Case studies', 'page-case-studies' ),
+		'work'         => array( 'Work', 'page-case-studies' ),
+		'insights'     => array( 'Insights', '' ),
 		'resources'    => array( 'Resources', 'page-resources' ),
 		'contact'      => array( 'Contact', 'page-contact' ),
-		'blog'         => array( 'Blog', '' ),
 	);
 	$ids = array();
 	foreach ( $pages as $slug => $def ) {
@@ -139,9 +156,109 @@ function splash_reach_setup_pages() {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $ids['home'] );
 	}
-	if ( ! empty( $ids['blog'] ) && ! is_wp_error( $ids['blog'] ) ) {
-		update_option( 'page_for_posts', $ids['blog'] );
+	if ( ! empty( $ids['insights'] ) && ! is_wp_error( $ids['insights'] ) ) {
+		update_option( 'page_for_posts', $ids['insights'] );
 	}
 	update_option( 'splash_reach_pages_created', 1 );
 }
 add_action( 'after_switch_theme', 'splash_reach_setup_pages' );
+
+/**
+ * Keep Services/Pricing/Who we help/Work/Resources wired to their live
+ * pattern (so the custom-post-type content shows up), align older slugs
+ * (case-studies -> work, blog -> insights) and make Insights the posts page.
+ */
+function splash_reach_migrate_dynamic_pages() {
+	if ( get_option( 'splash_reach_dynamic_cpt_migrated_v1' ) ) {
+		return;
+	}
+
+	$rename_map = array(
+		'case-studies' => array(
+			'slug'  => 'work',
+			'title' => 'Work',
+		),
+		'blog'         => array(
+			'slug'  => 'insights',
+			'title' => 'Insights',
+		),
+	);
+
+	foreach ( $rename_map as $old_slug => $new_page ) {
+		$existing_old = get_page_by_path( $old_slug );
+		$existing_new = get_page_by_path( $new_page['slug'] );
+
+		if ( $existing_old && ! $existing_new ) {
+			wp_update_post(
+				array(
+					'ID'         => $existing_old->ID,
+					'post_name'  => $new_page['slug'],
+					'post_title' => $new_page['title'],
+				)
+			);
+		}
+	}
+
+	$pattern_pages = array(
+		'services'    => array( 'Services', 'splash-reach/page-services' ),
+		'pricing'     => array( 'Pricing', 'splash-reach/page-pricing' ),
+		'who-we-help' => array( 'Who we help', 'splash-reach/page-who-we-help' ),
+		'work'        => array( 'Work', 'splash-reach/page-case-studies' ),
+		'resources'   => array( 'Resources', 'splash-reach/page-resources' ),
+	);
+
+	foreach ( $pattern_pages as $slug => $page_def ) {
+		$page        = get_page_by_path( $slug );
+		$pattern_ref = '<!-- wp:pattern {"slug":"' . $page_def[1] . '"} /-->';
+
+		if ( ! $page ) {
+			wp_insert_post(
+				array(
+					'post_type'     => 'page',
+					'post_status'   => 'publish',
+					'post_title'    => $page_def[0],
+					'post_name'     => $slug,
+					'post_content'  => $pattern_ref,
+					'page_template' => 'page-canvas',
+				)
+			);
+			continue;
+		}
+
+		wp_update_post(
+			array(
+				'ID'            => $page->ID,
+				'post_content'  => $pattern_ref,
+				'page_template' => 'page-canvas',
+			)
+		);
+	}
+
+	$insights = get_page_by_path( 'insights' );
+	if ( ! $insights ) {
+		$insights_id = wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				'post_title'  => 'Insights',
+				'post_name'   => 'insights',
+			)
+		);
+		if ( ! is_wp_error( $insights_id ) ) {
+			$insights = get_post( $insights_id );
+		}
+	}
+	if ( $insights ) {
+		wp_update_post(
+			array(
+				'ID'            => $insights->ID,
+				'post_content'  => '',
+				'page_template' => '',
+			)
+		);
+		update_option( 'page_for_posts', $insights->ID );
+	}
+
+	update_option( 'splash_reach_dynamic_cpt_migrated_v1', 1 );
+}
+add_action( 'init', 'splash_reach_migrate_dynamic_pages', 30 );

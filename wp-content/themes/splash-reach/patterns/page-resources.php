@@ -18,20 +18,17 @@
 <!-- /wp:html -->
 <!-- wp:html -->
 <section class="section-sm pt-0"><div class="container">
-  <div class="row g-4" data-reveal="stagger"><div class="col-md-6 col-lg-4"><a class="svc-card" href="https://tresundios.in/resources/" target="_blank" rel="noopener" style="--accent:#FFB52E">
-        <span class="num">CHECKLIST · 3 MIN READ</span><span class="ico"><i class="bi bi-list-check"></i></span><h3 style="font-size:1.35rem">Website launch checklist</h3><p>Everything to check before a new site goes live: content, SEO, speed, forms, analytics and security.</p>
-        <span class="go">Read on tresundios.in <i class="bi bi-arrow-up-right"></i></span></a></div><div class="col-md-6 col-lg-4"><a class="svc-card" href="https://tresundios.in/resources/" target="_blank" rel="noopener" style="--accent:#753DE6">
-        <span class="num">WHITEPAPER · DOWNLOAD</span><span class="ico"><i class="bi bi-journal-richtext"></i></span><h3 style="font-size:1.35rem">From launch to leads: a 90-day marketing plan</h3><p>A week-by-week plan for your first three months: brand, local search, content and first paid campaigns.</p>
-        <span class="go">Read on tresundios.in <i class="bi bi-arrow-up-right"></i></span></a></div><div class="col-md-6 col-lg-4"><a class="svc-card" href="https://tresundios.in/resources/" target="_blank" rel="noopener" style="--accent:#08BBD5">
-        <span class="num">GUIDE · 6 MIN READ</span><span class="ico"><i class="bi bi-geo-alt"></i></span><h3 style="font-size:1.35rem">Set up and optimise your Google Business Profile</h3><p>A step-by-step guide to claiming, completing and keeping your profile current.</p>
-        <span class="go">Read on tresundios.in <i class="bi bi-arrow-up-right"></i></span></a></div><div class="col-md-6 col-lg-4"><a class="svc-card" href="https://tresundios.in/resources/" target="_blank" rel="noopener" style="--accent:#F52F67">
-        <span class="num">GUIDE · 5 MIN READ</span><span class="ico"><i class="bi bi-currency-rupee"></i></span><h3 style="font-size:1.35rem">How much does a website cost?</h3><p>What drives the price, what each type of site costs, and the running costs to plan for.</p>
-        <span class="go">Read on tresundios.in <i class="bi bi-arrow-up-right"></i></span></a></div><div class="col-md-6 col-lg-4"><a class="svc-card" href="https://tresundios.in/resources/" target="_blank" rel="noopener" style="--accent:#FF5638">
-        <span class="num">WHITEPAPER · DOWNLOAD</span><span class="ico"><i class="bi bi-book"></i></span><h3 style="font-size:1.35rem">Digital presence for SMEs: a practical playbook</h3><p>Building a brand, website and marketing engine on an SME budget.</p>
-        <span class="go">Read on tresundios.in <i class="bi bi-arrow-up-right"></i></span></a></div><div class="col-md-6 col-lg-4"><a class="svc-card" href="https://tresundios.in/resources/" target="_blank" rel="noopener" style="--accent:#101827">
-        <span class="num">TEMPLATE · COMING SOON</span><span class="ico"><i class="bi bi-calendar3"></i></span><h3 style="font-size:1.35rem">Monthly social media calendar (Tamil + English)</h3><p>A fill-in calendar with festival dates for Tamil Nadu businesses.</p>
-        <span class="go">Read on tresundios.in <i class="bi bi-arrow-up-right"></i></span></a></div></div>
-  <div class="placeholder-band mt-5" data-reveal><a class="d-block mb-3" href="https://tresundios.in/resources/" target="_blank" rel="noopener"><img class="t-logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/tresundios-logo.png' ) ); ?>" alt="Tresundios" width="240" height="45"></a><strong style="color:var(--navy)">Placeholder:</strong> these link to the Tresundios resource library for now. Splash Reach versions (with downloads behind a WhatsApp or email form) can replace them later.</div>
+  <div class="row g-4" data-reveal="stagger">
+<?php
+$sr_resources = get_posts( array( 'post_type' => 'sr_resource', 'posts_per_page' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+foreach ( $sr_resources as $sr_resource ) :
+	$sr_url = splash_reach_meta( $sr_resource->ID, 'url' ) ?: '#';
+	?><div class="col-md-6 col-lg-4"><a class="svc-card" href="<?php echo esc_url( $sr_url ); ?>" target="_blank" rel="noopener" style="--accent:<?php echo esc_attr( splash_reach_meta( $sr_resource->ID, 'accent', '#08BBD5' ) ); ?>">
+        <span class="num"><?php echo esc_html( splash_reach_meta( $sr_resource->ID, 'badge' ) ); ?></span><span class="ico"><i class="bi bi-<?php echo esc_attr( splash_reach_meta( $sr_resource->ID, 'icon', 'file-text' ) ); ?>"></i></span><h3 style="font-size:1.35rem"><?php echo esc_html( get_the_title( $sr_resource ) ); ?></h3><p><?php echo esc_html( $sr_resource->post_excerpt ); ?></p>
+        <span class="go"><?php echo esc_html( splash_reach_meta( $sr_resource->ID, 'cta_label', 'Read more' ) ); ?> <i class="bi bi-arrow-up-right"></i></span></a></div>
+<?php endforeach; ?>
+</div>
+  <div class="placeholder-band mt-5" data-reveal><a class="d-block mb-3" href="https://tresundios.com/resources/" target="_blank" rel="noopener"><img class="t-logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/tresundios-logo.png' ) ); ?>" alt="Tresundios" width="240" height="45"></a><strong style="color:var(--navy)">Placeholder:</strong> these link to the Tresundios resource library for now. Splash Reach versions (with downloads behind a WhatsApp or email form) can replace them later.</div>
 </div></section>
 <!-- /wp:html -->
 <!-- wp:html -->

@@ -27,8 +27,8 @@
         <li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'services' ) ); ?>#content">Content marketing</a></li></ul></div>
       <div class="col-6 col-lg-2"><h6>Company</h6><ul>
         <li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'about' ) ); ?>">About</a></li><li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'pricing' ) ); ?>">Pricing</a></li>
-        <li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'who-we-help' ) ); ?>">Who we help</a></li><li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'case-studies' ) ); ?>">Case studies</a></li>
-        <li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'blog' ) ); ?>">Blog</a></li><li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'resources' ) ); ?>">Resources</a></li></ul></div>
+        <li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'who-we-help' ) ); ?>">Who we help</a></li><li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'work' ) ); ?>">Work</a></li>
+        <li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'insights' ) ); ?>">Insights</a></li><li><a class="link-u" href="<?php echo esc_url( splash_reach_url( 'resources' ) ); ?>">Resources</a></li></ul></div>
       <div class="col-lg-4"><h6>Talk to us</h6><ul>
         <li><a class="link-u" href="https://wa.me/919840855590" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>+91 98408 55590</a></li>
         <li><a class="link-u" href="mailto:hello@splashreach.com"><i class="bi bi-envelope me-2"></i>hello@splashreach.com</a></li>
