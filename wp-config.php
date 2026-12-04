@@ -1,4 +1,4 @@
-<?php
+touch<?php
 /**
  * The base configuration for WordPress
  *
